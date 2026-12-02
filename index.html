@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://rhdidtjr4888-prog.github.io/taeyang-1st/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: light only !important;
@@ -78,7 +78,7 @@ html, body {
     background-image: linear-gradient(180deg, #7ACBF2 0%, #54B4E8 100%);
     background-attachment: fixed;
     color: var(--text);
-    font-family: 'Gaegu', 'Jua', cursive, sans-serif;
+    font-family: 'Gowun Dodum', 'Jua', sans-serif;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     letter-spacing: 0.01em;
@@ -243,7 +243,7 @@ html, body {
     object-position: center;
     display: block;
   }
-  .hero-title {
+  .hero-title { font-family: 'Bagel Fat One', 'Jua', sans-serif; letter-spacing: 0.02em;
     margin: 0 0 4px;
     font-size: 28px;
     letter-spacing: -0.01em;
@@ -274,7 +274,7 @@ html, body {
     color: var(--muted);
     margin-bottom: 4px;
   }
-  .section-title {
+  .section-title { font-family: 'Bagel Fat One', 'Jua', sans-serif;
     margin: 0 0 16px;
     font-size: 21px;
     color: var(--text);
@@ -327,7 +327,7 @@ html, body {
     font-size: 15px;
     text-decoration: none;
     cursor: pointer;
-    font-family: 'Jua', inherit;
+    font-family: 'Gowun Dodum', 'Jua', inherit;
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
     transition: transform 0.12s ease;
   }
@@ -355,7 +355,7 @@ html, body {
     background: rgba(255, 255, 255, 0.45);
     color: var(--text);
     font-size: 16px;
-    font-family: 'Jua', inherit;
+    font-family: 'Gowun Dodum', 'Jua', inherit;
     outline: none;
   }
   .input::placeholder {
@@ -378,7 +378,7 @@ html, body {
     color: var(--text);
     font-size: 15px;
     cursor: pointer;
-    font-family: 'Jua', inherit;
+    font-family: 'Gowun Dodum', 'Jua', inherit;
   }
   .count-pill.active {
     background: var(--btn-primary-bg);
@@ -406,7 +406,7 @@ html, body {
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 14px;
-    font-family: 'Jua', inherit;
+    font-family: 'Gowun Dodum', 'Jua', inherit;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -604,14 +604,121 @@ html, body {
     box-shadow: 0 8px 20px rgba(14, 34, 56, 0.18);
     cursor: pointer;
     border: none;
-    font-family: 'Jua', inherit;
+    font-family: 'Gowun Dodum', 'Jua', inherit;
   }
   .env-tap-hint:active {
     transform: scale(0.96);
   }
+
+/* 💌 산뜻하고 확실한 편지 봉투 웰컴 커버 */
+.welcome-cover {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(180deg, #7ACBF2 0%, #4EA8E0 100%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.welcome-cover.hide {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.env-box {
+  width: 100%;
+  max-width: 330px;
+  background: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(14, 34, 56, 0.22);
+  padding: 26px 20px 22px;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  border: 3px solid #E1F2FC;
+  transform: scale(1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.env-box:active {
+  transform: scale(0.97);
+}
+.env-badge {
+  display: inline-block;
+  background: #EBF7FD;
+  color: #0056B3;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.env-sun-seal {
+  width: 110px;
+  height: 110px;
+  margin: 8px auto 14px;
+  border-radius: 50%;
+  border: 4px solid #FFE066;
+  box-shadow: 0 6px 18px rgba(255, 183, 3, 0.4);
+  overflow: hidden;
+  background: #FFF7CC;
+}
+.env-sun-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.env-main-title {
+  font-family: 'Bagel Fat One', 'Jua', sans-serif;
+  font-size: 24px;
+  color: #0E2238;
+  margin-bottom: 4px;
+}
+.env-sub-title {
+  font-size: 15.5px;
+  color: #4A6B8A;
+  margin-bottom: 18px;
+}
+.env-open-btn {
+  background: linear-gradient(135deg, #0E2238 0%, #1A3E66 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 16.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(14, 34, 56, 0.25);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
 </style>
 </head>
 <body>
+<div class="welcome-cover" id="welcomeCover">
+  <div class="env-box" id="envOpenBtn">
+    <div class="env-badge">💌 돌잔치 초대장</div>
+    <div class="env-sun-seal">
+      <img src="taeyang_sun.jpg" alt="고태양 햇님">
+    </div>
+    <div class="env-main-title">고태양 첫 돌 초대장</div>
+    <div class="env-sub-title">2026. 12. 27 (일) 오후 1:00 · 평택</div>
+    <button type="button" class="env-open-btn">
+      <span>초대장 열기</span>
+      <span>💌</span>
+    </button>
+  </div>
+</div>
+
 <button type="button" class="bgm-float-btn" id="bgmBtn">
     <span class="bgm-icon">🎵</span>
     <span class="bgm-text">음악 켜기</span>
@@ -838,23 +945,49 @@ html, body {
       requestAnimationFrame(scrollStep);
     }
 
-    var inviteOpened = true;
-    function tryStartBgmOnFirstTouch() {
-      if (isPlaying || userStopped) return;
-      tryPlay(true);
-      window.removeEventListener('click', tryStartBgmOnFirstTouch);
-      window.removeEventListener('touchstart', tryStartBgmOnFirstTouch);
-    }
-    window.addEventListener('click', tryStartBgmOnFirstTouch);
-    window.addEventListener('touchstart', tryStartBgmOnFirstTouch);
+    var inviteOpened = false;
+    var coverEl = document.getElementById('welcomeCover');
+    var envBtn = document.getElementById('envOpenBtn');
 
-    // 페이지 진입 1.2초 후 부드러운 자동 스크롤 시작 (손대면 즉시 정지)
-    setTimeout(function() {
-      if (!stopScrollByUser) {
-        autoScrolling = true;
-        requestAnimationFrame(scrollStep);
+    function openEnvelope() {
+      if (inviteOpened) return;
+      inviteOpened = true;
+      if (coverEl) coverEl.classList.add('hide');
+
+      // 봉투 탭 제스처로 브라보 마이 라이프 BGM 바로 재생
+      if (audio && !userStopped) {
+        audio.currentTime = 0;
+        audio.muted = false;
+        var p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function() {
+            isPlaying = true;
+            updateBgmBtnUI();
+          }).catch(function() {
+            tryPlay(false);
+          });
+        }
       }
-    }, 1200);
+
+      // 봉투 열린 후 1.5초 뒤 부드러운 자동 스크롤
+      setTimeout(function() {
+        if (!stopScrollByUser) {
+          autoScrolling = true;
+          requestAnimationFrame(scrollStep);
+        }
+      }, 1500);
+    }
+
+    if (envBtn) {
+      envBtn.addEventListener('click', openEnvelope);
+      envBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        openEnvelope();
+      }, { passive: false });
+    }
+    if (coverEl) {
+      coverEl.addEventListener('click', openEnvelope);
+    }
   })();
 </script>
 
