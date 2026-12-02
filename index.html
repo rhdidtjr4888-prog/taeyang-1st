@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>고태양 첫 돌 초대장</title>
 <meta name="description" content="2026년 12월 27일 (일) 오후 1:00 · 평택 화양현화2로 45 | 고태양의 첫 번째 생일에 초대합니다 ☀️">
-<meta name="theme-color" content="#DCEEFA">
+<meta name="theme-color" content="#6CC2EE">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://rhdidtjr4888-prog.github.io/taeyang-1st/">
 <link rel="icon" href="taeyang_sun.jpg" type="image/jpeg">
@@ -30,6 +32,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet">
 <style>
+:root {
+  color-scheme: light only !important;
+}
+html, body {
+  color-scheme: light only !important;
+  background-color: #6CC2EE !important;
+  background-image: linear-gradient(180deg, #7ACBF2 0%, #54B4E8 100%) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root, html, body {
+    color-scheme: light only !important;
+    background-color: #6CC2EE !important;
+    background-image: linear-gradient(180deg, #7ACBF2 0%, #54B4E8 100%) !important;
+    color: #0E2238 !important;
+  }
+  .card, .hero-card {
+    background: #6CC2EE !important;
+    color: #0E2238 !important;
+  }
+}
+
   :root {
     --bg: #DCEEFA;
     --bg-grad: linear-gradient(180deg, #E6F3FC 0%, #CEE6F7 100%);
@@ -611,7 +634,7 @@
   <!-- 상단 고정 BGM 끄기/켜기 버튼 -->
   <button type="button" class="bgm-float-btn" id="bgmBtn">
     <span class="bgm-icon">🎵</span>
-    <span class="bgm-text">BGM 재생</span>
+    <span class="bgm-text">🎵 음악 켜기</span>
   </button>
 
 
@@ -759,7 +782,7 @@
         bgmBtn.innerHTML = '<span class="bgm-icon">🔊</span><span class="bgm-text">BGM 끄기</span>';
       } else {
         bgmBtn.classList.remove('playing');
-        bgmBtn.innerHTML = '<span class="bgm-icon">🎵</span><span class="bgm-text">BGM 재생</span>';
+        bgmBtn.innerHTML = '<span class="bgm-icon">🎵</span><span class="bgm-text">🎵 음악 켜기</span>';
       }
     }
 
@@ -837,7 +860,15 @@
       requestAnimationFrame(scrollStep);
     }
 
-    var envStage = document.getElementById('envStage');
+    var inviteOpened = true;
+    function tryStartBgmOnFirstTouch() {
+      if (isPlaying || userStopped) return;
+      tryPlay(true);
+      window.removeEventListener('click', tryStartBgmOnFirstTouch);
+      window.removeEventListener('touchstart', tryStartBgmOnFirstTouch);
+    }
+    window.addEventListener('click', tryStartBgmOnFirstTouch);
+    window.addEventListener('touchstart', tryStartBgmOnFirstTouch);
 
     function handleOpenInvite(e) {
       if (e) e.stopPropagation();
