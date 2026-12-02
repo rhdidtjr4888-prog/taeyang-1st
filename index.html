@@ -723,14 +723,14 @@
 인원: 1명</div>
 
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" id="saveRsvpBtn">등록 목록에 저장</button>
-          <a class="btn" href="tel:01040108994">주최자에게 전화</a>
+          <button type="button" class="btn btn-primary" id="sendSmsBtn" style="width:100%;">📱 문자로 바로 보내기</button>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <a class="btn" href="tel:01040108994" style="width:100%; text-align:center;">📞 주최자에게 전화 걸기</a>
         </div>
 
-        <div id="rsvpListBox" style="margin-top:12px;"></div>
-
         <div class="note-box">
-          위 차량 등록 문구를 길게 눌러 복사해서 카톡·문자로 보내주시거나, 초대받은 분은 '등록 목록에 저장'을 눌러주세요 🚗
+          💡 <strong>문자로 바로 보내기</strong>를 누르면 주최자(고양석)에게 차량 등록 문자가 바로 작성돼요 🚗
         </div>
       </section>
 
@@ -931,28 +931,6 @@
     previewEl.textContent = buildRsvpMessage();
   }
 
-  function renderRsvpList() {
-    var count = parseInt(localStorage.getItem('rsvp_total') || '0', 10);
-    listBoxEl.innerHTML = '';
-    if (!count) return;
-    var title = document.createElement('div');
-    title.className = 'info-k';
-    title.style.marginBottom = '6px';
-    title.textContent = '등록된 방문 차량 (' + count + '건)';
-    listBoxEl.appendChild(title);
-    for (var i = 1; i <= count; i++) {
-      var raw = localStorage.getItem('rsvp_item_' + i);
-      if (!raw) continue;
-      var item = document.createElement('div');
-      item.className = 'info-item';
-      item.style.marginBottom = '6px';
-      item.style.padding = '10px 12px';
-      item.style.fontSize = '14.5px';
-      item.textContent = raw;
-      listBoxEl.appendChild(item);
-    }
-  }
-
   guestNameEl.addEventListener('input', function() {
     localStorage.setItem('rsvp_name', guestNameEl.value);
     updatePreview();
@@ -962,23 +940,29 @@
     updatePreview();
   });
 
-  document.getElementById('saveRsvpBtn').addEventListener('click', function() {
-    var name = guestNameEl.value.trim();
-    var car = carNumberEl.value.trim();
-    if (!name && !car) {
-      showToast('성함이나 차량번호를 입력해 주세요!');
-      return;
-    }
-    var nextIdx = parseInt(localStorage.getItem('rsvp_total') || '0', 10) + 1;
-    var summary = (name || '손님') + ' · ' + (car || '차량 미기재') + ' · ' + selectedCount;
-    localStorage.setItem('rsvp_item_' + nextIdx, summary);
-    localStorage.setItem('rsvp_total', String(nextIdx));
-    renderRsvpList();
-    showToast('방문 등록이 저장되었어요!');
-  });
+  // 문자로 바로 보내기
+  var sendSmsBtn = document.getElementById('sendSmsBtn');
+  if (sendSmsBtn) {
+    sendSmsBtn.addEventListener('click', function() {
+      var name = guestNameEl.value.trim();
+      var car = carNumberEl.value.trim();
+      if (!name && !car) {
+        showToast('성함이나 차량번호를 먼저 입력해 주세요!');
+        return;
+      }
+      var msg = buildRsvpMessage();
+      // iOS / Android 호환 sms URI
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      var sep = isIOS ? '&' : '?';
+      var smsUrl = 'sms:01040108994' + sep + 'body=' + encodeURIComponent(msg);
+      window.location.href = smsUrl;
+      setTimeout(function() {
+        showToast('문자 작성창이 열렸어요! 전송을 눌러주세요.');
+      }, 500);
+    });
+  }
 
   updatePreview();
-  renderRsvpList();
 
 </script>
 </body>
