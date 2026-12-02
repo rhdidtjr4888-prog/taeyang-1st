@@ -612,29 +612,9 @@ html, body {
 </style>
 </head>
 <body>
-<!-- 첫 화면 감성 편지 봉투 웰컴 커버 -->
-<div class="welcome-cover" id="welcomeCover">
-  <div class="env-top-note">☀️ 고태양의 첫 번째 생일 초대장이 도착했어요</div>
-  <div class="env-stage" id="envStage" role="button" aria-label="초대장 봉투 열기">
-    <div class="env-back"></div>
-    <div class="env-letter">
-      <div class="env-letter-badge">2026. 12. 27 (일) 오후 1:00</div>
-      <div class="env-letter-title">고태양의 첫 돌에 초대합니다</div>
-      <div class="env-letter-sub">주최 · 고태양 feat. 첫째</div>
-    </div>
-    <div class="env-pocket"></div>
-    <div class="env-flap"><div class="env-flap-shape"></div></div>
-    <div class="env-seal">
-      <img src="taeyang_sun.jpg" alt="고태양 햇님 실링">
-    </div>
-  </div>
-  <button type="button" class="env-tap-hint" id="openInviteBtn">💌 봉투 눌러서 열기</button>
-</div>
-<div class="wrap">
-  <!-- 상단 고정 BGM 끄기/켜기 버튼 -->
-  <button type="button" class="bgm-float-btn" id="bgmBtn">
+<button type="button" class="bgm-float-btn" id="bgmBtn">
     <span class="bgm-icon">🎵</span>
-    <span class="bgm-text">🎵 음악 켜기</span>
+    <span class="bgm-text">음악 켜기</span>
   </button>
 
 
@@ -754,9 +734,7 @@ html, body {
         </div>
       </section>
 
-      <div class="footer-edit">
-        <a class="edit-link" href="prompt:돌잔치 초대장 날짜랑 시간 수정해줘">날짜·시간이나 문구 수정 요청하기</a>
-      </div>
+      
     </div>
   </div>
 </div>
@@ -782,7 +760,7 @@ html, body {
         bgmBtn.innerHTML = '<span class="bgm-icon">🔊</span><span class="bgm-text">BGM 끄기</span>';
       } else {
         bgmBtn.classList.remove('playing');
-        bgmBtn.innerHTML = '<span class="bgm-icon">🎵</span><span class="bgm-text">🎵 음악 켜기</span>';
+        bgmBtn.innerHTML = '<span class="bgm-icon">🎵</span><span class="bgm-text">음악 켜기</span>';
       }
     }
 
@@ -870,50 +848,13 @@ html, body {
     window.addEventListener('click', tryStartBgmOnFirstTouch);
     window.addEventListener('touchstart', tryStartBgmOnFirstTouch);
 
-    function handleOpenInvite(e) {
-      if (e) e.stopPropagation();
-      if (inviteOpened) return;
-      inviteOpened = true;
-
-      if (envStage) {
-        envStage.classList.add('opened');
+    // 페이지 진입 1.2초 후 부드러운 자동 스크롤 시작 (손대면 즉시 정지)
+    setTimeout(function() {
+      if (!stopScrollByUser) {
+        autoScrolling = true;
+        requestAnimationFrame(scrollStep);
       }
-      setTimeout(function() {
-        if (cover) {
-          cover.classList.add('hide');
-        }
-      }, 750);
-      if (audio && !userStopped) {
-        audio.muted = true;
-        audio.volume = 0.9;
-        var p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(function() {
-            setTimeout(function() {
-              if (!userStopped) {
-                audio.currentTime = 0;
-                audio.muted = false;
-                isPlaying = true;
-                updateBgmBtnUI();
-              }
-            }, 1000);
-          }).catch(function() {
-            setTimeout(function() {
-              if (!userStopped && !isPlaying) tryPlay(false);
-            }, 1000);
-          });
-        }
-      }
-      setTimeout(function() {
-        if (!stopScrollByUser) {
-          autoScrolling = true;
-          requestAnimationFrame(scrollStep);
-        }
-      }, 2200);
-    }
-
-    if (openBtn) openBtn.addEventListener('click', handleOpenInvite);
-    if (envStage) envStage.addEventListener('click', handleOpenInvite);
+    }, 1200);
   })();
 </script>
 
